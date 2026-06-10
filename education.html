@@ -1,0 +1,451 @@
+<!DOCTYPE html>  
+<html>
+<head>
+    <title>Education Timeline</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial, sans-serif;
+            background:url('image/background.png') no-repeat center center/cover;
+            background-attachment:fixed;
+            position:relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        body::before{
+            content:"";
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.55);
+            z-index:-1;
+        }
+
+        .top-bar{
+            width:100%;
+            background:#800000;
+            color:white;
+            padding:15px 50px;
+            text-align:center;
+            font-size:18px;
+        }
+
+        .navbar{
+            width:100%;
+            background:white;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:20px 40px;
+            box-shadow:0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo{
+            display:flex;
+            align-items:center;
+        }
+
+        .logo img{
+            width:90px;
+            height:90px;
+            border-radius:50%;
+            object-fit:cover;
+            border:4px solid #800000;
+            margin-right:20px;
+        }
+
+        .logo-text h1{
+            color:#800000;
+            font-size:30px;
+        }
+
+        .logo-text p{
+            color:gray;
+            font-size:18px;
+        }
+
+        .menu ul{
+            list-style:none;
+            display:flex;
+            gap:10px;
+        }
+
+        .menu ul li a{
+            text-decoration:none;
+            color:#800000;
+            border:2px solid #800000;
+            padding:10px 20px;
+            border-radius:50px;
+            font-weight:bold;
+            background:white;
+        }
+
+        .menu ul li a:hover{
+            background:#800000;
+            color:white;
+        }
+
+        .active{
+            background:#800000;
+            color:white !important;
+        }
+
+        .education-section{
+            padding:60px 40px;
+            flex: 1; /* Memastikan content menolak footer ke bawah */
+        }
+
+        .education-container{
+            max-width:1000px;
+            margin:auto;
+            background:white;
+            padding:40px;
+            border-radius:20px;
+            box-shadow:0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .title{
+            text-align:center;
+            color:#800000;
+            font-size:45px;
+            margin-bottom:40px;
+        }
+
+        /* TIMELINE LINE */
+        .timeline{
+            position:relative;
+            margin-left:20px;
+            padding-left:40px;
+            border-left:4px solid #800000;
+        }
+
+        /* SPACE ANTARA ITEM */
+        .timeline-item{
+            margin-bottom:70px;
+            position:relative;
+        }
+
+        .timeline-item::before{
+            content:"";
+            position:absolute;
+            left:-48px;
+            top:20px;
+            width:18px;
+            height:18px;
+            background:#800000;
+            border-radius:50%;
+        }
+
+        /* CARD */
+        .timeline-content{
+            display:flex;
+            gap:25px;
+            background:#f9f9f9;
+            padding:25px;
+            border-radius:15px;
+            box-shadow:0 3px 10px rgba(0,0,0,0.1);
+            align-items:center;
+        }
+
+        /* IMAGE TIMELINE */
+        .timeline-content label img{
+            width:230px;
+            height:230px;
+            object-fit:cover;
+            border-radius:15px;
+            border:5px solid #800000;
+            flex-shrink:0;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .timeline-content label img:hover {
+            transform: scale(1.05);
+        }
+
+        /* TEXT */
+        .timeline-text{
+            padding:10px 15px;   
+        }
+
+        .timeline-text h2{
+            color:#800000;
+            margin-bottom:8px;
+            font-size:22px;
+        }
+
+        .timeline-text p{
+            color:#333;
+            line-height:1.7;
+            font-size:16px;
+        }
+
+        .back-btn{
+            display:inline-block;
+            margin-top:30px;
+            padding:15px 35px;
+            background:#800000;
+            color:white;
+            text-decoration:none;
+            border-radius:50px;
+        }
+
+        .back-btn:hover{
+            background:#a00000;
+        }
+
+        footer {
+            background: #800000;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 16px;
+            margin-top: auto;
+            width: 100%;
+        }
+
+               .lightbox-toggle {
+            display: none;
+        }
+
+        .lightbox-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 9999;
+            display: none; 
+            justify-content: flex-end; 
+            align-items: center;
+        }
+
+        .lightbox-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            height: 100%;
+            width: 450px; 
+            padding: 40px 20px;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+            overflow-y: auto; 
+        }
+
+        .lightbox-grid img {
+            width: 100%;
+            height: 250px; 
+            object-fit: cover;
+            border-radius: 10px;
+            border: 3px solid #800000;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            background: rgba(128, 0, 0, 0.8);
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .lightbox-toggle:checked + .lightbox-overlay {
+            display: flex;
+        }
+
+        @media(max-width:768px){
+            .timeline-content{
+                flex-direction:column;
+                text-align:center;
+            }
+
+            .timeline-content label img{
+                width: 100%;
+                max-width: 250px; 
+                height: auto;
+            }
+
+            .timeline{
+                margin-left:0;
+                padding-left:20px;
+            }
+
+            .lightbox-grid {
+                width: 100%; 
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="top-bar">
+    My Education Timeline
+</div>
+
+<div class="navbar">
+    <div class="logo">
+        <img src="image/Sya pic.jpg">
+        <div class="logo-text">
+            <h1>SITI NUR SYASYA</h1>
+            <p>Information Management Student</p>
+        </div>
+    </div>
+
+    <div class="menu">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutme.html">About Me</a></li>
+            <li><a href="education.html" class="active">Education</a></li>
+            <li><a href="family.html">Family Members</a></li>
+            <li><a href="friends.html">Friends</a></li>
+            <li><a href="hobby.html">Hobby</a></li>
+            <li><a href="interest.html">Personal Interest</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+    </div>
+</div>
+
+<section class="education-section">
+<div class="education-container">
+    <h1 class="title">My Education Journey</h1>
+    <div class="timeline">
+
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <label for="img-sk">
+                    <img src="image/skbbsl.jpg" alt="SK School">
+                </label>
+
+                <div class="timeline-text">
+                    <h2>SK Bandar Baru Sungai Lalang</h2>
+                    <p>
+                        My primary school education marked the beginning of my academic journey, where I strengthened my fundamental skills in core subjects, developed discipline and responsibility, and gained early exposure to teamwork, communication, and positive values that shaped my personality and learning attitude.
+                    </p>
+                </div>
+            </div>
+
+            <input type="checkbox" id="img-sk" class="lightbox-toggle">
+            <div class="lightbox-overlay">
+                <label for="img-sk" class="close-btn">&times;</label>
+                <div class="lightbox-grid">
+                    <img src="image/Sk.jpg" alt="SKBBSL Pic 1">
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <label for="img-smk">
+                    <img src="image/Amjay.png" alt="SMK School">
+                </label>
+
+                <div class="timeline-text">
+                    <h2>Sekolah Menengah Kebangsaan Amanjaya (SMKAJ)</h2>
+                    <p>
+                        My secondary school journey played an important role in my development, where I actively built teamwork and leadership skills, improved my academic performance across several subjects, and achieved meaningful results that contributed to my growth in discipline, confidence, and self-management.
+                    </p>
+                </div>
+            </div>
+
+            <input type="checkbox" id="img-smk" class="lightbox-toggle">
+            <div class="lightbox-overlay">
+                <label for="img-smk" class="close-btn">&times;</label>
+                <div class="lightbox-grid">
+                    <img src="image/Sk(2).jpg" alt="SMK Portrait 2">
+                    <img src="image/Sk(3).jpg" alt="SMK Portrait 2">
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <label for="img-pra">
+                    <img src="image/uitmpp.jpg" alt="UiTM PP">
+                </label>
+
+                <div class="timeline-text">
+                    <h2>Pra Diploma at UiTM Pulau Pinang</h2>
+                    <p>
+                        The pre-diploma stage served as a crucial preparation phase for university life, where I strengthened my academic foundation, enhanced my study techniques, and developed discipline, time management, and adaptability skills needed for higher education.
+                    </p>
+                </div>
+            </div>
+
+            <input type="checkbox" id="img-pra" class="lightbox-toggle">
+            <div class="lightbox-overlay">
+                <label for="img-pra" class="close-btn">&times;</label>
+                <div class="lightbox-grid">
+                    <img src="image/pic3.jpg" alt="Pra-Dip 2">
+                    <img src="image/pic4.jpg" alt="Pra-Dip 2">
+                    <img src="image/pic5.jpg" alt="Pra-Dip 2">
+                    <img src="image/pic6.jpg" alt="Pra-Dip 2">
+                    <img src="image/pic7.jpg" alt="Pra-Dip 2">
+                    <img src="image/pic10.jpg" alt="Pra-Dip 2">
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-content">
+                <label for="img-dip">
+                    <img src="image/uitm_kedah.jpg" alt="UiTM Kedah">
+                </label>
+
+                <div class="timeline-text">
+                    <h2>Diploma at UiTM Kedah</h2>
+                    <p>
+                        Currently pursuing a Diploma in Information Management at Universiti Teknologi MARA (UiTM), where I am continuously developing my academic knowledge and practical skills in information management, digital systems, and research practices to prepare myself for future career opportunities in the information industry.
+                    </p>
+                </div>
+            </div>
+
+            <input type="checkbox" id="img-dip" class="lightbox-toggle">
+            <div class="lightbox-overlay">
+                <label for="img-dip" class="close-btn">&times;</label>
+                <div class="lightbox-grid">
+                    <img src="image/photo1.jpg" alt="Dip 1">
+                    <img src="image/photo2.jpg" alt="Dip 2">
+                    <img src="image/photo3.jpg" alt="Dip 2">
+                    <img src="image/photo4.jpg" alt="Dip 2">
+
+
+               </div>
+            </div>
+        </div>
+
+    </div> 
+    <center>
+        <a href="aboutme.html" class="back-btn">⬅ Back To About Me</a>
+    </center>
+</div>
+</section>
+
+<!-- FOOTER COPYRIGHT SECTION -->
+<footer>
+    <p>&copy; 2026 Siti Nur Syasya. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
